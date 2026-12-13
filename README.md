@@ -1,5 +1,7 @@
 # BMS 良序性证明的 Lean 形式化
 
+[中文](README.md) | [English](README.en.md)
+
 <!-- 本文件由 BMS-Well-Ordering-Lean 项目重写，替代 YesMetaZFC 上游项目介绍。 -->
 
 本仓库使用 Lean 4 形式化 BMS（Bashicu Matrix System）第四个正式版本 **BM4 的生成记号严格良序性**。
