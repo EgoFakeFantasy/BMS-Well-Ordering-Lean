@@ -1711,7 +1711,7 @@ omit [DecidableEq σ.BaseSort] [DecidableEq σ.FuncSymbol] [DecidableEq σ.RelSy
 theorem replacement_satisfies
     {M : Structure.{u, v, w, x} σ} {env : Logic.HigherOrder.Env M} (evidence : Evidence σ) (hNeedle : evidence.needle.Satisfies env) :
     evidence.replacement.Satisfies env := by
-  simp only [needle, replacement, Literal.Satisfies, if_true, Atom.Satisfies,
+  simp only [needle, replacement, Literal.Satisfies, ite_true, Atom.Satisfies,
     Logic.HigherOrder.Term.eval] at hNeedle ⊢
   exact congrArg (fun functionValue =>
       M.applyInterp functionValue (Logic.HigherOrder.Term.eval env evidence.argument))

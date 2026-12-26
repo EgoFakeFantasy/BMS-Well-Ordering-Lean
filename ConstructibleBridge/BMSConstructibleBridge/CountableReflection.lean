@@ -74,7 +74,8 @@ noncomputable def boundary_l {n : Nat} (h : ∃ α β, S.F.stableLt n α β) : N
   S.F.lt_wellFounded.min {α | ∃ β, S.F.stableLt n α β} h
 
 theorem boundary_pair_l {n : Nat} (h : ∃ α β, S.F.stableLt n α β) :
-    ∃ β, S.F.stableLt n (S.boundary_l h) β := S.F.lt_wellFounded.min_mem _ h
+    ∃ β, S.F.stableLt n (S.boundary_l h) β :=
+  S.F.lt_wellFounded.min_mem {α | ∃ β, S.F.stableLt n α β} h
 
 /-- 极小边界以下的真稳定层号都严格小于边界层号。 -/
 theorem cutoff_l {n k α β : Nat} {p : ∃ α β, S.F.stableLt n α β}

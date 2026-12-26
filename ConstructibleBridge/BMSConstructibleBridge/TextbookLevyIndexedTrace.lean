@@ -105,8 +105,8 @@ theorem textbookLevyIndexedRule_certified_l {length : Nat}
   have hAll : ∀ position (hPosition : position < length),
       (trace ⟨position, hPosition⟩).Certified := by
     intro position
-    induction position using Nat.strong_induction_on with
-    | h position ih =>
+    induction position using Nat.strongRecOn with
+    | ind position ih =>
         intro hPosition
         apply textbookLevyRuleOver_sound_l ?_ (hTrace ⟨position, hPosition⟩)
         rintro entry ⟨prior, hPrior, rfl⟩

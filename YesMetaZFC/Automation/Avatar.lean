@@ -194,8 +194,8 @@ def lazyArenaIdsForClause (problem : Problem) (clause : Clause) :
             ids)
         #[]
 def enableLazySourcesForGiven (problem : Problem) (supportIsActive : GuardSet → Bool) (state : Superposition.State)
-    (given : Superposition.PassiveEntry) : Superposition.State :=
-  match state.clauses[given.clauseId]? with
+    («given» : Superposition.PassiveEntry) : Superposition.State :=
+  match state.clauses[«given».clauseId]? with
   | some clause =>
       state.enableClausesSupported (problem.lazyArenaIdsForClause clause)
         supportIsActive
@@ -338,7 +338,7 @@ def saturateModel (config : Config) (problem : Problem) (assignment : Array (Opt
       | some conflict => (state, cursor, some conflict, true)
       | none =>
           match Superposition.State.selectGiven? config.saturation state with
-          | some (given, givenWorkspace) =>
+          | some («given», givenWorkspace) =>
               let state := {
                 state with
                 givenWorkspace := givenWorkspace
@@ -346,7 +346,7 @@ def saturateModel (config : Config) (problem : Problem) (assignment : Array (Opt
                 processed := state.processed + 1
               }
               let step :=
-                Superposition.State.processGivenWith config.saturation state given budget (problem.enableLazySourcesForGiven (supportActive assignment))
+                Superposition.State.processGivenWith config.saturation state «given» budget (problem.enableLazySourcesForGiven (supportActive assignment))
               if step.complete then
                 saturateModel config problem assignment fuel step.budget step.state cursor
               else

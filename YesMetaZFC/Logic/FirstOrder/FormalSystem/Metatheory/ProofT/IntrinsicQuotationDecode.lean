@@ -59,7 +59,7 @@ termination_by sizeOf input
     rfl
   | cons first rest =>
     rw [List.map_cons, listValue, decodeForest.eq_def]
-    simp only [godel_unpair_value_pair, Nat.one_ne_zero, if_false, if_true,
+    simp only [godel_unpair_value_pair, Nat.one_ne_zero, ite_false, ite_true,
       decode_treeValue first, decode_listValue rest]
     rfl
 termination_by sizeOf input

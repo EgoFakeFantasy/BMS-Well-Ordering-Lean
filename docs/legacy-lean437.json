@@ -1,0 +1,176 @@
+{
+  "toolchain": "leanprover/lean4:v4.37.1",
+  "files": [
+    {
+      "path": "ConstructibleBridge/BMSConstructibleBridge/TextbookAmbientTruthCertificate.lean",
+      "sha256": "250b286ed5c25f1469977b76c112e27a554af977cbd9e3ed896e149685532be7",
+      "edits": [
+        {
+          "line": 404,
+          "before": "  induction level using Nat.strong_induction_on with",
+          "after": "  induction level using Nat.strongRecOn with"
+        },
+        {
+          "line": 405,
+          "before": "  | h level hLower =>",
+          "after": "  | ind level hLower =>"
+        }
+      ]
+    },
+    {
+      "path": "ConstructibleBridge/BMSConstructibleBridge/TextbookAmbientTruthClassifierAbsolute.lean",
+      "sha256": "6f03ba3a59e7233710bb83f8c404728da2d45a5cd9f2c0bef28ab980c7473699",
+      "edits": [
+        {
+          "line": 416,
+          "before": "    induction position using Nat.strong_induction_on with",
+          "after": "    induction position using Nat.strongRecOn with"
+        },
+        {
+          "line": 417,
+          "before": "    | h position ih =>",
+          "after": "    | ind position ih =>"
+        }
+      ]
+    },
+    {
+      "path": "ConstructibleBridge/BMSConstructibleBridge/TextbookAmbientTruthIndexedTrace.lean",
+      "sha256": "c49d6cdc9b01b5dea5d9f69379d5831d8148ca7162c4e430da0c7aeb4500da36",
+      "edits": [
+        {
+          "line": 556,
+          "before": "    induction position using Nat.strong_induction_on with",
+          "after": "    induction position using Nat.strongRecOn with"
+        },
+        {
+          "line": 557,
+          "before": "    | h position ih =>",
+          "after": "    | ind position ih =>"
+        }
+      ]
+    },
+    {
+      "path": "ConstructibleBridge/BMSConstructibleBridge/TextbookBoundedLevyIndexedTrace.lean",
+      "sha256": "9afcd341e3a81f4b6ac00d712ad9fc906e60b7483b48ded1edc0331cfa2062b0",
+      "edits": [
+        {
+          "line": 108,
+          "before": "    induction position using Nat.strong_induction_on with",
+          "after": "    induction position using Nat.strongRecOn with"
+        },
+        {
+          "line": 109,
+          "before": "    | h position ih =>",
+          "after": "    | ind position ih =>"
+        }
+      ]
+    },
+    {
+      "path": "ConstructibleBridge/BMSConstructibleBridge/TextbookDelta0IndexedTrace.lean",
+      "sha256": "306f6504d2dfc95ceedbabaef6f267dd8f1c0ed38a15bc7c7b42211651388eb2",
+      "edits": [
+        {
+          "line": 112,
+          "before": "    induction position using Nat.strong_induction_on with",
+          "after": "    induction position using Nat.strongRecOn with"
+        },
+        {
+          "line": 113,
+          "before": "    | h position ih =>",
+          "after": "    | ind position ih =>"
+        }
+      ]
+    },
+    {
+      "path": "ConstructibleBridge/BMSConstructibleBridge/TextbookEBoundedDomain.lean",
+      "sha256": "540f6358f5190f5bacc3c4bf61bb7a2b57b012893ed6e80149083be306401d6c",
+      "edits": [
+        {
+          "line": 424,
+          "before": "    induction code using Nat.strong_induction_on with",
+          "after": "    induction code using Nat.strongRecOn with"
+        },
+        {
+          "line": 425,
+          "before": "    | h code inductionHypothesis =>",
+          "after": "    | ind code inductionHypothesis =>"
+        },
+        {
+          "line": 646,
+          "before": "  induction code using Nat.strong_induction_on with",
+          "after": "  induction code using Nat.strongRecOn with"
+        },
+        {
+          "line": 647,
+          "before": "  | h code inductionHypothesis =>",
+          "after": "  | ind code inductionHypothesis =>"
+        }
+      ]
+    },
+    {
+      "path": "ConstructibleBridge/BMSConstructibleBridge/TextbookEStageBounds.lean",
+      "sha256": "398bf2bf9dc154159d2c073d2b029cfc6d7d2a5afb88774d08c79edc8eff0631",
+      "edits": [
+        {
+          "line": 346,
+          "before": "  induction m using Nat.strong_induction_on generalizing n with",
+          "after": "  induction m using Nat.strongRecOn generalizing n with"
+        },
+        {
+          "line": 347,
+          "before": "  | h m ih =>",
+          "after": "  | ind m ih =>"
+        }
+      ]
+    },
+    {
+      "path": "ConstructibleBridge/BMSConstructibleBridge/TextbookLevyIndexedTrace.lean",
+      "sha256": "78802e5dd401f10c737e99117660651d45d44b4d7bca6911b755008c2d0cf422",
+      "edits": [
+        {
+          "line": 108,
+          "before": "    induction position using Nat.strong_induction_on with",
+          "after": "    induction position using Nat.strongRecOn with"
+        },
+        {
+          "line": 109,
+          "before": "    | h position ih =>",
+          "after": "    | ind position ih =>"
+        }
+      ]
+    },
+    {
+      "path": "YesMetaZFC/BMS/ExpansionAssembly.lean",
+      "sha256": "aa8001c116c9d072c58025be4a4766f4d9c82fe31d7560349ffc0e60117cbeeb",
+      "edits": [
+        {
+          "line": 111,
+          "before": "  simp only [assembled, dif_neg hNotGood]",
+          "after": "  simp only [assembled, dite_eq_right hNotGood]"
+        }
+      ]
+    },
+    {
+      "path": "YesMetaZFC/BMS/ExpansionReflectionInput.lean",
+      "sha256": "47524678da07ccf2a9c0086af8887579a8eec93049a4ca5ce0ca43d30e58d214",
+      "edits": [
+        {
+          "line": 297,
+          "before": "  rw [dif_neg (by omega), dif_neg (by omega)]",
+          "after": "  rw [dite_eq_right (by omega), dite_eq_right (by omega)]"
+        }
+      ]
+    },
+    {
+      "path": "YesMetaZFC/BMS/FiniteLevyHierarchy.lean",
+      "sha256": "3f6d779e535e5e3b28ab63877c88cd8b5d306b1a2860c27050b66421eff62414",
+      "edits": [
+        {
+          "line": 124,
+          "before": "  · rw [if_neg hCondition]",
+          "after": "  · rw [ite_eq_right hCondition]"
+        }
+      ]
+    }
+  ]
+}

@@ -6,26 +6,53 @@ on:
   pull_request:
   workflow_dispatch:
 
+permissions:
+  contents: read
+
+env:
+  LEAN_NUM_THREADS: "1"
+  REPLAY_THREADS: "1"
+
 jobs:
   root-build:
     runs-on: ubuntu-latest
+    timeout-minutes: 360
 
     steps:
-      - uses: actions/checkout@v5
-      - uses: leanprover/lean-action@v1
-        env:
-          LEAN_NUM_THREADS: "1"
+      - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd
+      - uses: leanprover/lean-action@50fcf42d2e460296f1a34b402e990d1b24f8b596
+        with:
+          auto-config: false
+          build: false
+          test: false
+          lint: false
+      - name: Check the original resource snapshot
+        shell: pwsh
+        run: ./scripts/check-legacy-resources.ps1
+      - name: Build all root modules and the scanner and replay the proofs
+        run: bash scripts/check-all.sh root
 
   constructible-bridge:
+    needs: root-build
     runs-on: ubuntu-latest
+    timeout-minutes: 360
 
     steps:
-      - uses: actions/checkout@v5
-      - uses: leanprover/lean-action@v1
-        env:
-          LEAN_NUM_THREADS: "1"
+      - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd
+      - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd
+        with:
+          repository: 05-02-07/lean-constructible-universe
+          ref: 7f5a7d03d63d9769172f17350bbe8303996e5b53
+          path: ConstructibleBridge/.lake/packages/lean-constructible-universe
+          persist-credentials: false
+      - name: Prepare the pinned bridge dependency for Mathlib 4.37
+        run: |
+          git -C ConstructibleBridge/.lake/packages/lean-constructible-universe remote set-url origin https://github.com/05-02-07/lean-constructible-universe.git
+          python3 scripts/prepare-bridge.py
+      - uses: leanprover/lean-action@50fcf42d2e460296f1a34b402e990d1b24f8b596
         with:
           lake-package-directory: ConstructibleBridge
+          use-github-cache: false
           build: true
           test: false
           lint: false
@@ -33,13 +60,9 @@ jobs:
           # 审计入口是模块根（lean_lib），不是声明所在的 namespace。
           axiom-audit-root: BMSConstructibleBridge
       - name: Check reusable BMS tools dependencies
-        env:
-          LEAN_NUM_THREADS: "1"
         working-directory: ConstructibleBridge
-        run: lake env lean BMSTools/Audit.lean
+        run: lake env lean --trust=0 BMSTools/Audit.lean
       - name: Build every bridge source module
-        env:
-          LEAN_NUM_THREADS: "1"
         working-directory: ConstructibleBridge
         shell: bash
         run: |
@@ -60,16 +83,22 @@ jobs:
           done
       - name: Check original final BMS theorem axioms
         working-directory: ConstructibleBridge
-        run: lake env lean BMSConstructibleBridge/AxiomAudit.lean
+        run: lake env lean --trust=0 BMSConstructibleBridge/AxiomAudit.lean
       - name: Check fixed-height Z2 final theorem axioms
         working-directory: ConstructibleBridge
-        run: lake env lean BMSConstructibleBridge/SecondOrderHereditaryBMSAxiomAudit.lean
+        run: lake env lean --trust=0 BMSConstructibleBridge/SecondOrderHereditaryBMSAxiomAudit.lean
+      - name: Check the complete dependency closure of both proofs
+        working-directory: ConstructibleBridge
+        run: lake env lean --trust=0 BMSConstructibleBridge/SecondOrderCoreAxiomAudit.lean
       - name: Check finite boundary proof dependencies
         working-directory: ConstructibleBridge
-        run: lake env lean BMSConstructibleBridge/FiniteBoundaryAudit.lean
+        run: lake env lean --trust=0 BMSConstructibleBridge/FiniteBoundaryAudit.lean
       - name: Check second-order presentation dependencies
         working-directory: ConstructibleBridge
-        run: lake env lean BMSConstructibleBridge/SecondOrderAudit.lean
+        run: lake env lean --trust=0 BMSConstructibleBridge/SecondOrderAudit.lean
       - name: Check third-order background dependencies
         working-directory: ConstructibleBridge
-        run: lake env lean BMSConstructibleBridge/ThirdOrderAudit.lean
+        run: lake env lean --trust=0 BMSConstructibleBridge/ThirdOrderAudit.lean
+      - name: Replay every bridge and tools module and check theorem exports
+        working-directory: ConstructibleBridge
+        run: python3 ../scripts/replay.py BMSConstructibleBridge BMSTools

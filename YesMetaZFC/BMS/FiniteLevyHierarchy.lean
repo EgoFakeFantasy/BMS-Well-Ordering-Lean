@@ -121,7 +121,7 @@ theorem IsSigmaFinite.ite_truth {σ : Signature.{u, v, w}}
     IsSigmaFinite ℬ level (if condition then formula else .truth) := by
   by_cases hCondition : condition
   · simpa [hCondition] using hFormula
-  · rw [if_neg hCondition]
+  · rw [ite_eq_right hCondition]
     exact .delta0 .truth
 
 /-- 有限合取的语义等价于逐项成立。 -/

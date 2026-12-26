@@ -17,7 +17,7 @@ theorem unarySchema_encode_of_decode {n : Nat} {input : Tree} {schema : Project.
     (h : unarySchema n input = some schema) : ProjectEncode.formula schema.body = input := by
   obtain ⟨body, hBody, hResult⟩ := Option.bind_eq_some_iff.mp h
   have hClosed := (SchemaBody.decode_spec _ _ _ hBody).1
-  simp only [dif_pos hClosed, Option.some.injEq] at hResult
+  simp only [dite_eq_left hClosed, Option.some.injEq] at hResult
   cases hResult
   exact (SchemaBody.decode_spec _ _ _ hBody).2
 
@@ -25,7 +25,7 @@ theorem binarySchema_encode_of_decode {n : Nat} {input : Tree} {schema : Project
     (h : binarySchema n input = some schema) : ProjectEncode.formula schema.body = input := by
   obtain ⟨body, hBody, hResult⟩ := Option.bind_eq_some_iff.mp h
   have hClosed := (SchemaBody.decode_spec _ _ _ hBody).1
-  simp only [dif_pos hClosed, Option.some.injEq] at hResult
+  simp only [dite_eq_left hClosed, Option.some.injEq] at hResult
   cases hResult
   exact (SchemaBody.decode_spec _ _ _ hBody).2
 end ProjectDecode

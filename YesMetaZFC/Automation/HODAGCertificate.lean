@@ -904,7 +904,7 @@ theorem parentGuardsHold_of_localNodeGuardsOk (hMerge :
       Node.GuardsHold valuation (cert.dag.nodeAt parent hParentSize).guards := by
   have hGuardCheck := (cert.contract.node_contract index hIndex).guards_checked
   unfold DAG.localNodeGuardsOk at hGuardCheck
-  rw [if_pos hMerge] at hGuardCheck
+  rw [ite_eq_left hMerge] at hGuardCheck
   cases hUnion :
       cert.dag.parentGuardUnion? (cert.dag.nodeAt index hIndex).parents with
   | none =>

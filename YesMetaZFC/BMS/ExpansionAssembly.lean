@@ -108,7 +108,7 @@ theorem assembled_copy {Label : Type u} {array : ValidArray}
       context.parentColumn := by
     simp only [ExpansionContext.copyPosition, ExpansionContext.copyStart]
     omega
-  simp only [assembled, dif_neg hNotGood]
+  simp only [assembled, dite_eq_right hNotGood]
   let coordinates := copyCoordinates context expansionIndex
     ⟨context.copyPosition copyNumber.1 localColumn.1,
       context.copyPosition_lt_length

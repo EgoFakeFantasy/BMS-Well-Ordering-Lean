@@ -553,8 +553,8 @@ theorem textbookAmbientTruthTraceValid_certified_l
   have hAll : ∀ position (hPosition : position < trace.length),
       (trace.get ⟨position, hPosition⟩).Certified top := by
     intro position
-    induction position using Nat.strong_induction_on with
-    | h position ih =>
+    induction position using Nat.strongRecOn with
+    | ind position ih =>
         intro hPosition
         apply textbookAmbientTruthRuleOver_sound_l ?_
           (hTrace ⟨position, hPosition⟩)

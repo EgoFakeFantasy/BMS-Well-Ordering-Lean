@@ -1604,7 +1604,7 @@ theorem propositionalLearnedClauseBoundStackGuardedTopologicalStep
         some (cert.dag.nodeAt payload.conflict hParentSize) :=
     cert.dag.node?_eq_some_nodeAt hParentSize
   unfold DAG.localNodeGuardsOk at hGuardCheck
-  rw [if_neg (by simp [hPayload, DAG.payloadMergesParentGuards])]
+  rw [ite_eq_right (by simp [hPayload, DAG.payloadMergesParentGuards])]
     at hGuardCheck
   simp only [hPayload] at hGuardCheck
   rw [hParentLookup] at hGuardCheck

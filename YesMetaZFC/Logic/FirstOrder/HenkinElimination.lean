@@ -777,14 +777,14 @@ theorem Term.eliminateWitness_instantiateTop
             calc
               _ = image := by
                 simp only [Term.instantiateTop_app, Term.eliminateWitness,
-                  eq_self, true_and, dif_pos]
+                  eq_self, true_and, dite_eq_left]
               _ = (Term.weakenBound (σ := HSignature σ) sort image).instantiateTop
                     (Term.eliminateWitness termSort termIndex
                       boundSubstitution freeSubstitution image replacement) :=
                 hWeaken
               _ = _ := by
                 simp only [ Term.eliminateWitness,
-                  eq_self, true_and, dif_pos]
+                  eq_self, true_and, dite_eq_left]
           · calc
               _ = Term.app (σ := HSignature σ)
                     (HenkinFunc.witness termSort termIndex)
@@ -792,7 +792,7 @@ theorem Term.eliminateWitness_instantiateTop
                       boundSubstitution freeSubstitution image
                       (arguments.instantiateTop replacement)) := by
                 simp only [Term.instantiateTop_app, Term.eliminateWitness,
-                  dif_neg hMatch]
+                  dite_eq_right hMatch]
               _ = Term.app (σ := HSignature σ)
                     (HenkinFunc.witness termSort termIndex)
                     ((Arguments.eliminateWitness witnessSort witnessIndex
@@ -809,7 +809,7 @@ theorem Term.eliminateWitness_instantiateTop
                     (HenkinFunc.witness termSort termIndex))
                   (ih boundSubstitution freeSubstitution image)
               _ = _ := by
-                simp only [Term.eliminateWitness, dif_neg hMatch,
+                simp only [Term.eliminateWitness, dite_eq_right hMatch,
                   Term.instantiateTop_app])
     (by
       intro targetBound targetFree boundSubstitution freeSubstitution image
@@ -900,14 +900,14 @@ theorem Arguments.eliminateWitness_instantiateTop
             calc
               _ = image := by
                 simp only [Term.instantiateTop_app, Term.eliminateWitness,
-                  eq_self, true_and, dif_pos]
+                  eq_self, true_and, dite_eq_left]
               _ = (Term.weakenBound (σ := HSignature σ) sort image).instantiateTop
                     (Term.eliminateWitness termSort termIndex
                       boundSubstitution freeSubstitution image replacement) :=
                 hWeaken
               _ = _ := by
                 simp only [ Term.eliminateWitness,
-                  eq_self, true_and, dif_pos]
+                  eq_self, true_and, dite_eq_left]
           · calc
               _ = Term.app (σ := HSignature σ)
                     (HenkinFunc.witness termSort termIndex)
@@ -915,7 +915,7 @@ theorem Arguments.eliminateWitness_instantiateTop
                       boundSubstitution freeSubstitution image
                       (arguments.instantiateTop replacement)) := by
                 simp only [Term.instantiateTop_app, Term.eliminateWitness,
-                  dif_neg hMatch]
+                  dite_eq_right hMatch]
               _ = Term.app (σ := HSignature σ)
                     (HenkinFunc.witness termSort termIndex)
                     ((Arguments.eliminateWitness witnessSort witnessIndex
@@ -932,7 +932,7 @@ theorem Arguments.eliminateWitness_instantiateTop
                     (HenkinFunc.witness termSort termIndex))
                   (ih boundSubstitution freeSubstitution image)
               _ = _ := by
-                simp only [Term.eliminateWitness, dif_neg hMatch,
+                simp only [Term.eliminateWitness, dite_eq_right hMatch,
                   Term.instantiateTop_app])
     (by
       intro targetBound targetFree boundSubstitution freeSubstitution image
@@ -1035,8 +1035,8 @@ theorem Term.eliminateWitness_substituteMapped
               termSort = witnessSort ∧ termIndex = witnessIndex
           · rcases hMatch with ⟨rfl, rfl⟩
             simp only [ Term.eliminateWitness,
-              eq_self, true_and, dif_pos]
-          · simpa only [Term.eliminateWitness, dif_neg hMatch,
+              eq_self, true_and, dite_eq_left]
+          · simpa only [Term.eliminateWitness, dite_eq_right hMatch,
                 Term.substituteMapped] using congrArg
               (Term.app (σ := HSignature σ)
                 (HenkinFunc.witness termSort termIndex))
@@ -1269,9 +1269,9 @@ theorem Term.eliminateWitness_substituteMapped_source
               termSort = witnessSort ∧ termIndex = witnessIndex
           · rcases hMatch with ⟨rfl, rfl⟩
             simp only [Term.substituteMapped, Term.eliminateWitness,
-              eq_self, true_and, dif_pos]
+              eq_self, true_and, dite_eq_left]
           · simpa only [Term.substituteMapped, Term.eliminateWitness,
-                dif_neg hMatch] using congrArg
+                dite_eq_right hMatch] using congrArg
               (Term.app (σ := HSignature σ)
                 (HenkinFunc.witness termSort termIndex))
               (ih innerBound innerFree boundSubstitution freeSubstitution image))

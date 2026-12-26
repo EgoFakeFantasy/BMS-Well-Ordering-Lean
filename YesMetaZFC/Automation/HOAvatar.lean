@@ -300,7 +300,7 @@ def saturateModel (config : Config) (assignment : Array (Option Bool)) :
           match
               Superposition.State.selectGiven?
                 config.saturation arena.saturation with
-          | some (given, givenWorkspace) => do
+          | some («given», givenWorkspace) => do
               let saturation := {
                 arena.saturation with
                 givenWorkspace := givenWorkspace
@@ -309,7 +309,7 @@ def saturateModel (config : Config) (assignment : Array (Option Bool)) :
               }
               let step :=
                 Superposition.State.processGiven
-                  config.saturation saturation given budget
+                  config.saturation saturation «given» budget
               let arena ← arena.syncProofSteps step.state
               if step.complete then
                 saturateModel config assignment fuel step.budget arena cursor

@@ -421,8 +421,8 @@ theorem textbookEBoundedLocalSolution_value_mem_LStageZF_l
         solution.value (ZFSet.pair (natCode code) (natCode arity)) ∈
           LStageZF θ := by
     intro code
-    induction code using Nat.strong_induction_on with
-    | h code inductionHypothesis =>
+    induction code using Nat.strongRecOn with
+    | ind code inductionHypothesis =>
       intro arity hKeyLocal
       have hKeyDomain := localRecursionDomain_subset
         hRelation.2.2 hTarget hKeyLocal
@@ -643,8 +643,8 @@ theorem textbookEBoundedLocalSolution_eq_textbookEZF_of_add_lt_l
       (IndexedSequenceZF.mem_natCode_iff_exists_lt _ _).mpr ⟨n, hn, rfl⟩,
       rfl⟩
   intro code
-  induction code using Nat.strong_induction_on with
-  | h code inductionHypothesis =>
+  induction code using Nat.strongRecOn with
+  | ind code inductionHypothesis =>
     intro arity hKeyLocal hSafe
     let history := predecessorRestrictionGraph
       (displayedPredecessors

@@ -67,7 +67,7 @@ private theorem boundLift_point {free : SetContext} (point : SetOpenTerm free) (
       rw [← SyntaxSubstitution.shift_encode, ih]
       by_cases h : entry.index < depth
       · simp [h, SyntaxSubstitution.shift, SyntaxSubstitution.bvar, SyntaxSubstitution.term, leaf]
-      · simp only [h, Nat.add_lt_add_iff_right, if_false]
+      · simp only [h, Nat.add_lt_add_iff_right, ite_false]
         exact (SyntaxSubstitution.shift_encode point).trans (encode_embedBoundClosed [SetSort.set] point)
 
 /-- 同时代入表按当前内核的变量编号取出正确替换项。 -/

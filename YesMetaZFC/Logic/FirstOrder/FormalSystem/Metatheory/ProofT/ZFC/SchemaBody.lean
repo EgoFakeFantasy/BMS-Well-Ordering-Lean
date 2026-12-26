@@ -20,7 +20,7 @@ theorem term_decode_spec {depth : Nat} {input : Tree} {result : Project.Term dep
     rfl
   obtain ⟨index, hIndex, rfl⟩ := (SchemaTerm.check_eq_true_iff depth input).mp hCheck
   change (if h : index < depth then some (.bound ⟨index, h⟩) else none) = some result at h
-  rw [dif_pos hIndex] at h
+  rw [dite_eq_left hIndex] at h
   cases h
   exact ⟨rfl, rfl⟩
 
@@ -100,7 +100,7 @@ theorem unarySchema_isSome (parameterCount : Nat) (input : Tree) :
   cases h : ProjectDecode.formula (parameterCount + 1) input with
   | none => rfl
   | some body =>
-      simp only [bind, Option.bind_some, dif_pos (decode_spec _ _ _ h).1, Option.isSome_some]
+      simp only [bind, Option.bind_some, dite_eq_left (decode_spec _ _ _ h).1, Option.isSome_some]
 
 /-- 二元模式也恰好使用同一个递归识别器，仅源作用域相差一个主变量。 -/
 theorem binarySchema_isSome (parameterCount : Nat) (input : Tree) :
@@ -109,7 +109,7 @@ theorem binarySchema_isSome (parameterCount : Nat) (input : Tree) :
   cases h : ProjectDecode.formula (parameterCount + 2) input with
   | none => rfl
   | some body =>
-      simp only [bind, Option.bind_some, dif_pos (decode_spec _ _ _ h).1, Option.isSome_some]
+      simp only [bind, Option.bind_some, dite_eq_left (decode_spec _ _ _ h).1, Option.isSome_some]
 
 /-- 直接恢复当前类型安全内核的 AST，闭性证明来自实际解码结果。 -/
 def intrinsic (depth : Nat) (input : Tree) :

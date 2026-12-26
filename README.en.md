@@ -77,26 +77,33 @@ The September 10 version had 44,989 Lean lines in 165 files covering the combina
 
 ## Build and verification
 
-Install elan and keep the two pinned Lake toolchains and lockfiles. The root uses Lean 4.33.1 with Std. `ConstructibleBridge/` uses 4.33.0-rc1, the root project, Mathlib and lean-constructible-universe. From the root with Bash 4 or newer run
+Install elan and keep the two pinned Lake toolchains and lockfiles. The root uses Lean 4.37.1 with Std. `ConstructibleBridge/` uses 4.37.1, the root project, Mathlib and lean-constructible-universe. From the root with Bash 4 or newer run
 
 ```bash
 bash scripts/check-all.sh
 ```
 
-The script checks root modules and scanners serially, builds the bridge and audits the endpoints. The corresponding manual sequence is
+The script checks root modules and scanners serially, builds the bridge and audits the endpoints. It requires Python 3. Each library also goes through `leanchecker` module replay followed by independent verification of its exported theorems and their dependencies with Lean4Lean. Pass `root` or `bridge` for a single stage.
+
+The pinned lean-constructible-universe uses an older Mathlib API. The full script runs `scripts/prepare-bridge.py` before building the bridge. It verifies the upstream commit and each affected file, then adapts the cached copy under the bridge’s `.lake/packages/`. Repeated runs are safe. Unexpected edits to the affected files stop the script.
+
+To check only the main entries and endpoint audits, run
 
 ```bash
 lake build
+python3 scripts/prepare-bridge.py
 cd ConstructibleBridge
 lake build BMSConstructibleBridge
-lake env lean BMSConstructibleBridge/AxiomAudit.lean
-lake env lean BMSConstructibleBridge/SecondOrderHereditaryBMSAxiomAudit.lean
-lake env lean BMSConstructibleBridge/SecondOrderCoreAxiomAudit.lean
+lake env lean --trust=0 BMSConstructibleBridge/AxiomAudit.lean
+lake env lean --trust=0 BMSConstructibleBridge/SecondOrderHereditaryBMSAxiomAudit.lean
+lake env lean --trust=0 BMSConstructibleBridge/SecondOrderCoreAxiomAudit.lean
 ```
 
 A root build alone leaves the bridge unchecked. Skip `lake update` for normal reproduction. On Windows choose a short path such as `C:\src\bms`. On a 16 GB machine try `$env:LEAN_NUM_THREADS = "1"`. Run only one build per shared directory.
 
 ## Trust and CI
+
+The [original LF fingerprints](docs/legacy-resource-baseline.json) for all 163 archived proof files remain unchanged. The [line-by-line migration record](docs/legacy-lean437.json) lists the affected sources. Run `pwsh -File scripts/check-legacy-resources.ps1` from the repository root to check each migrated SHA-256, reverse the recorded edits in memory and verify every original fingerprint. CI runs the same check.
 
 The BMS proofs use no `sorry` or `admit`. Both ZFC results and Z₂'s `models_l` and `derives_m` report
 

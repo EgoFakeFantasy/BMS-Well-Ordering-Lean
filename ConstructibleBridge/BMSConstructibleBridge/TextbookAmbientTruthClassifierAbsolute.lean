@@ -413,8 +413,8 @@ private theorem textbookAmbientTruthTraceRows_sound_l
       (trace.get ⟨position, hPosition⟩).level = fixedLevel ∧
         (trace.get ⟨position, hPosition⟩).Certified top := by
     intro position
-    induction position using Nat.strong_induction_on with
-    | h position ih =>
+    induction position using Nat.strongRecOn with
+    | ind position ih =>
         intro hPosition
         let index : Fin trace.length := ⟨position, hPosition⟩
         apply hLocalSound index (trace.get index)

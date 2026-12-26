@@ -343,8 +343,8 @@ theorem textbookEZF_natCode_mem_LStageZF_l
     {θ : Ordinal.{u}} (hθ : Order.IsSuccLimit θ)
     {a : ZFSet.{u}} (ha : a ∈ LStageZF θ) (n m : Nat) :
     textbookEZF a (natCode n) (natCode m) ∈ LStageZF θ := by
-  induction m using Nat.strong_induction_on generalizing n with
-  | h m ih =>
+  induction m using Nat.strongRecOn generalizing n with
+  | ind m ih =>
       cases hdecode : textbookEDecode m with
       | none =>
           rw [textbookEZF_eq_empty_of_decode_none a n m hdecode]

@@ -1064,13 +1064,13 @@ def foldIndexedUnaryRuleCandidates
     (clauses : Array Clause) (givenId : ClauseId) (initial : CandidateFlow α) (consume : CandidateConsumer α) :
     CandidateFlow α :=
   match clauseAt? clauses givenId with
-  | some given =>
-      Data.foldNatRangeUntil 0 given.size initial fun flow index =>
+  | some «given» =>
+      Data.foldNatRangeUntil 0 «given».size initial fun flow index =>
         let flow := flow.charge WorkKind.inferenceAttempt
         if flow.exhausted then
           .done flow
         else
-          match ruleAt? given index with
+          match ruleAt? «given» index with
           | some (clause, subst) =>
               let ruleValue := rule givenId
               let resource? := (unaryResourceKind? ruleValue).map fun kind =>
@@ -1102,14 +1102,14 @@ def foldIndexedEqualityResolutionCandidates
     initial
   else
     match clauseAt? clauses givenId with
-    | some given =>
-        Data.foldNatRangeUntil 0 given.size initial fun flow literalIndex =>
+    | some «given» =>
+        Data.foldNatRangeUntil 0 «given».size initial fun flow literalIndex =>
           let flow := (flow.charge WorkKind.inferenceAttempt).charge WorkKind.unification
           if flow.exhausted then
             .done flow
           else
             let flow :=
-              match equalityResolutionAt? config given literalIndex with
+              match equalityResolutionAt? config «given» literalIndex with
               | some (clause, subst) =>
                   flow.emit {
                     rule := Rule.equalityResolution givenId
@@ -1123,9 +1123,9 @@ def foldIndexedEqualityResolutionCandidates
             if flow.exhausted then
               .done flow
             else
-              match given[literalIndex]? with
+              match «given»[literalIndex]? with
               | some literal =>
-                  if eligibleNegativeEquality config given literalIndex then
+                  if eligibleNegativeEquality config «given» literalIndex then
                     let flow :=
                       index.foldUnifiableNegativeEqualityTermsUntil
                         workspace literal.left flow fun flow occurrence =>
@@ -1158,19 +1158,19 @@ def foldIndexedOrdinaryFactoringCandidates
     {α : Type} (config : Config) (clauses : Array Clause) (givenId : ClauseId) (initial : CandidateFlow α) (consume : CandidateConsumer α) :
     CandidateFlow α :=
   match clauseAt? clauses givenId with
-  | some given =>
-      Data.foldNatRangeUntil 0 given.size initial fun flow i =>
+  | some «given» =>
+      Data.foldNatRangeUntil 0 «given».size initial fun flow i =>
         let flow :=
-          Data.foldNatRangeUntil 0 given.size flow fun flow j =>
+          Data.foldNatRangeUntil 0 «given».size flow fun flow j =>
             let flow := flow.charge WorkKind.inferenceAttempt
             if flow.exhausted then
               .done flow
-            else if i != j && selectedForResolution config given i then
+            else if i != j && selectedForResolution config «given» i then
               let flow := flow.charge WorkKind.unification
               if flow.exhausted then
                 .done flow
               else
-              match ordinaryFactoringAt? given i j with
+              match ordinaryFactoringAt? «given» i j with
               | some (clause, subst) =>
                   (flow.emit {
                     rule := Rule.ordinaryFactoring givenId
@@ -1192,10 +1192,10 @@ def foldIndexedEqualityFactoringCandidates
     initial
   else
     match clauseAt? clauses givenId with
-    | some given =>
-        Data.foldNatRangeUntil 0 given.size initial fun flow mainIndex =>
+    | some «given» =>
+        Data.foldNatRangeUntil 0 «given».size initial fun flow mainIndex =>
           let flow :=
-            Data.foldNatRangeUntil 0 given.size flow fun flow otherIndex =>
+            Data.foldNatRangeUntil 0 «given».size flow fun flow otherIndex =>
               let flow := flow.charge WorkKind.inferenceAttempt
               if flow.exhausted then
                 .done flow
@@ -1204,7 +1204,7 @@ def foldIndexedEqualityFactoringCandidates
                 if flow.exhausted then
                   .done flow
                 else
-                match equalityFactoringAt? config given mainIndex otherIndex with
+                match equalityFactoringAt? config «given» mainIndex otherIndex with
                 | some (clause, subst) =>
                     (flow.emit {
                       rule := Rule.equalityFactoring givenId
@@ -1224,15 +1224,15 @@ def foldIndexedResolutionCandidates
     (initial : CandidateFlow α) (consume : CandidateConsumer α) :
     CandidateFlow α :=
   match clauseAt? clauses givenId with
-  | some given =>
-      Data.foldNatRangeUntil 0 given.size initial fun flow literalIndex =>
+  | some «given» =>
+      Data.foldNatRangeUntil 0 «given».size initial fun flow literalIndex =>
         let flow := flow.charge WorkKind.inferenceAttempt
         if flow.exhausted then
           .done flow
         else
-          match given[literalIndex]? with
+          match «given»[literalIndex]? with
           | some literal =>
-              if eligibleResolutionLiteral config given literalIndex then
+              if eligibleResolutionLiteral config «given» literalIndex then
                 let flow :=
                   index.foldComplementaryLiteralsUntil
                     workspace literal flow fun flow occurrence =>
@@ -1242,7 +1242,7 @@ def foldIndexedResolutionCandidates
                     else
                       match clauseAt? clauses occurrence.clauseId with
                       | some active =>
-                          match resolventAt? given active literalIndex occurrence.literalIndex with
+                          match resolventAt? «given» active literalIndex occurrence.literalIndex with
                           | some (clause, subst) =>
                               (flow.emit {
                                 rule := Rule.binaryResolution givenId occurrence.clauseId
@@ -1250,7 +1250,7 @@ def foldIndexedResolutionCandidates
                                 clause := clause
                                 resource? :=
                                   some <| resolutionResourceWitness givenId occurrence.clauseId (some literalIndex) (some occurrence.literalIndex) subst clause
-                                    (some (resolutionStandardizeApartMetadata given active))
+                                    (some (resolutionStandardizeApartMetadata «given» active))
                               } consume).step
                           | none => .next flow
                       | none => .next flow
@@ -1264,8 +1264,8 @@ def foldIndexedDemodulationFromGivenCandidates
     (initial : CandidateFlow α) (consume : CandidateConsumer α) :
     CandidateFlow α :=
   match clauseAt? clauses givenId with
-  | some given =>
-      match orientedUnitEquality? given with
+  | some «given» =>
+      match orientedUnitEquality? «given» with
       | some queryEquality =>
           index.foldMatchedSuperpositionTargetsByUntil
             workspace queryEquality.lhs initial fun flow occurrence =>
@@ -1275,7 +1275,7 @@ def foldIndexedDemodulationFromGivenCandidates
             else
               match clauseAt? clauses occurrence.clauseId with
               | some target =>
-                  let metadata := demodulationStandardizeApartMetadata given target
+                  let metadata := demodulationStandardizeApartMetadata «given» target
                   match orientedUnitEquality? metadata.left.renamed with
                   | some equality =>
                       match demodulateLiteral? target equality occurrence.literalIndex {
@@ -1311,13 +1311,13 @@ def foldIndexedContextualDemodulationFromGivenCandidates
     initial
   else
     match clauseAt? clauses givenId with
-    | some given =>
-        Data.foldNatRangeUntil 0 given.size initial fun flow equalityIndex =>
+    | some «given» =>
+        Data.foldNatRangeUntil 0 «given».size initial fun flow equalityIndex =>
           let flow := flow.charge WorkKind.inferenceAttempt
           if flow.exhausted then
             .done flow
           else
-            match selectedOrientedEqualityAt? given equalityIndex with
+            match selectedOrientedEqualityAt? «given» equalityIndex with
             | some queryEquality =>
                 let flow :=
                   index.foldMatchedSuperpositionTargetsByUntil
@@ -1328,7 +1328,7 @@ def foldIndexedContextualDemodulationFromGivenCandidates
                     else
                   match clauseAt? clauses occurrence.clauseId with
                   | some target =>
-                      let metadata := demodulationStandardizeApartMetadata given target
+                      let metadata := demodulationStandardizeApartMetadata «given» target
                       match selectedOrientedEqualityAt? metadata.left.renamed equalityIndex with
                       | some equality =>
                           match contextualDemodulateLiteral?
@@ -1396,15 +1396,15 @@ def foldIndexedSuperpositionIntoGivenCandidatesWithPolarity
     (polarity : SuperpositionPolarity) (initial : CandidateFlow α) (consume : CandidateConsumer α) :
     CandidateFlow α :=
   match clauseAt? clauses givenId with
-  | some given =>
-      Data.foldNatRangeUntil 0 given.size initial fun flow literalIndex =>
+  | some «given» =>
+      Data.foldNatRangeUntil 0 «given».size initial fun flow literalIndex =>
         let flow := flow.charge WorkKind.inferenceAttempt
         if flow.exhausted then
           .done flow
         else
-          match given[literalIndex]? with
+          match «given»[literalIndex]? with
           | some literal =>
-              if eligibleSuperpositionTarget config given literalIndex then
+              if eligibleSuperpositionTarget config «given» literalIndex then
                 let flowStep :=
                   foldSuperpositionTargetPositionsUntil polarity literal flow
                     fun flow position =>
@@ -1431,7 +1431,7 @@ def foldIndexedSuperpositionIntoGivenCandidatesWithPolarity
                                   term := position.term
                                 }
                                 match
-                                    superpositionAtOccurrences? config equalityClause given occurrence
+                                    superpositionAtOccurrences? config equalityClause «given» occurrence
                                       targetOccurrence polarity with
                                 | some (clause, subst) =>
                                     match
@@ -1449,7 +1449,7 @@ def foldIndexedSuperpositionIntoGivenCandidatesWithPolarity
                                           clause := clause
                                           resource? :=
                                             some <| rewriteResourceWitness resourceKind
-                                              occurrence.clauseId givenId given
+                                              occurrence.clauseId givenId «given»
                                               oriented.literalIndex literalIndex
                                               position oriented.lhs oriented.rhs subst clause false (some (resourceTargetPolarity polarity))
                                         } consume).step
@@ -1469,13 +1469,13 @@ def foldIndexedSuperpositionFromGivenCandidatesWithPolarity
     (polarity : SuperpositionPolarity) (initial : CandidateFlow α) (consume : CandidateConsumer α) :
     CandidateFlow α :=
   match clauseAt? clauses givenId with
-  | some given =>
-      Data.foldNatRangeUntil 0 given.size initial fun flow equalityIndex =>
+  | some «given» =>
+      Data.foldNatRangeUntil 0 «given».size initial fun flow equalityIndex =>
         let flow := flow.charge WorkKind.inferenceAttempt
         if flow.exhausted then
           .done flow
         else
-          match selectedOrientedEqualityAt? given equalityIndex with
+          match selectedOrientedEqualityAt? «given» equalityIndex with
           | some equality =>
               let equalityOccurrence : TermOccurrence := {
                 clauseId := givenId
@@ -1498,7 +1498,7 @@ def foldIndexedSuperpositionFromGivenCandidatesWithPolarity
                       if hTarget : occurrence.literalIndex < target.size then
                         match superpositionPolarityOfTarget? target[occurrence.literalIndex] with
                         | some SuperpositionPolarity.positive =>
-                            match superpositionAtOccurrences? config given target
+                            match superpositionAtOccurrences? config «given» target
                                 equalityOccurrence occurrence SuperpositionPolarity.positive with
                             | some (clause, subst) =>
                                 let position : PositionedTerm := {
@@ -1539,7 +1539,7 @@ def foldIndexedSuperpositionFromGivenCandidatesWithPolarity
                       else
                   match clauseAt? clauses occurrence.clauseId with
                   | some target =>
-                      match negativeSuperpositionAtOccurrences? config given target
+                      match negativeSuperpositionAtOccurrences? config «given» target
                           equalityOccurrence occurrence with
                       | some (clause, subst) =>
                           let position : PositionedTerm := {
@@ -1574,7 +1574,7 @@ def foldIndexedSuperpositionFromGivenCandidatesWithPolarity
                     else
                       match clauseAt? clauses occurrence.clauseId with
                       | some target =>
-                          match negativeSuperpositionAtOccurrences? config given target
+                          match negativeSuperpositionAtOccurrences? config «given» target
                               equalityOccurrence occurrence with
                           | some (clause, subst) =>
                               let position : PositionedTerm := {
@@ -2918,10 +2918,10 @@ structure ForwardSimplificationResult where
 把 given 归约到 forward simplification 不动点。
 中间节点只追加到稳定 clause/proof arena，不进入 Passive；最终规范形才返回给生成式规则。
 -/
-def forwardSimplifyGiven (config : Config) (state : State) (given : PassiveEntry) (budget : WorkBudget) : ForwardSimplificationResult :=
+def forwardSimplifyGiven (config : Config) (state : State) («given» : PassiveEntry) (budget : WorkBudget) : ForwardSimplificationResult :=
   let result :=
     Data.Fixpoint.Workspace.run
-      { state := state, current := given, budget := budget } (advanceForwardSimplification config)
+      { state := state, current := «given», budget := budget } (advanceForwardSimplification config)
   let discarded := result.outcome == Data.Fixpoint.Outcome.discarded
   let exhausted := result.outcome == Data.Fixpoint.Outcome.exhausted
   let state := {
@@ -3048,9 +3048,9 @@ private def consumeGeneratedCandidate (config : Config) (givenId : ClauseId) (av
 /--
 Vampire 风格的 given activation：固定生成快照，逐候选消费，并显式返回工作预算状态。
 -/
-def processGivenWith (config : Config) (state : State) (given : PassiveEntry) (budget : WorkBudget)
+def processGivenWith (config : Config) (state : State) («given» : PassiveEntry) (budget : WorkBudget)
     (beforeGeneration : State → PassiveEntry → State) : ProcessGivenResult :=
-  let forward := state.forwardSimplifyGiven config given budget
+  let forward := state.forwardSimplifyGiven config «given» budget
   let state := forward.state
   let budget := forward.budget
   if !forward.complete then
@@ -3073,17 +3073,17 @@ def processGivenWith (config : Config) (state : State) (given : PassiveEntry) (b
         budget := budget
         complete := true
       }
-    | some given =>
-        let state := beforeGeneration state given
+    | some «given» =>
+        let state := beforeGeneration state «given»
         let available := state.clauses
         let index := state.index
         let workspace := state.givenWorkspace
         let flow :=
-          foldGivenCandidates config available index workspace given.clauseId
+          foldGivenCandidates config available index workspace «given».clauseId
             {
               value := state
               budget := budget
-            } (consumeGeneratedCandidate config given.clauseId available workspace)
+            } (consumeGeneratedCandidate config «given».clauseId available workspace)
         let state := {
           flow.value with
           lifecycle := flow.value.lifecycle.recordGeneration flow.summary
@@ -3098,7 +3098,7 @@ def processGivenWith (config : Config) (state : State) (given : PassiveEntry) (b
             complete := false
           }
         else
-          match prepareActivationWithBudget config state given.clauseId flow.budget with
+          match prepareActivationWithBudget config state «given».clauseId flow.budget with
           | .exhausted budget =>
               {
                 state := {
@@ -3109,7 +3109,7 @@ def processGivenWith (config : Config) (state : State) (given : PassiveEntry) (b
                 complete := false
               }
           | .complete plan budget =>
-              let state := state.activateClause given.clauseId plan
+              let state := state.activateClause «given».clauseId plan
               {
                 state := {
                   state with
@@ -3118,8 +3118,8 @@ def processGivenWith (config : Config) (state : State) (given : PassiveEntry) (b
                 budget := budget
                 complete := true
               }
-def processGiven (config : Config) (state : State) (given : PassiveEntry) (budget : WorkBudget) : ProcessGivenResult :=
-  state.processGivenWith config given budget fun state _ => state
+def processGiven (config : Config) (state : State) («given» : PassiveEntry) (budget : WorkBudget) : ProcessGivenResult :=
+  state.processGivenWith config «given» budget fun state _ => state
 end State
 end Superposition
 end Automation

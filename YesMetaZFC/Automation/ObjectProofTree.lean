@@ -67,7 +67,7 @@ theorem payload_bound (shape : Shape) (values : Fin (shape.extra + 2) → Nat) (
 theorem branch_bound (shape : Shape) (root : Bool) (values : Fin (shape.extra + 2) → Nat)
     (i : Fin (shape.extra + 2)) : values i ≤ (branch shape root).head.eval values := by
   have h : values i ≤ payloadValue shape values := Nat.le_of_lt (payload_bound shape values i)
-  cases root <;> simp only [Bool.false_eq_true, if_false, if_true, Expr.node_eval,
+  cases root <;> simp only [Bool.false_eq_true, ite_false, ite_true, Expr.node_eval,
     List.map_cons, List.map_nil, Expr.eval, payload_eval]
   · exact Nat.le_trans h (ObjectCodeBounds.node_field_le 0 _ _ List.mem_cons_self)
   · exact Nat.le_trans h (ObjectCodeBounds.node_field_le 1 _ _ List.mem_cons_self)
@@ -84,7 +84,7 @@ theorem descending : Descending rules rank := by
   · change Fin (shape.extra + 2) → Nat at values
     change premise ∈ shape.children.map (fun i => Expr.node (.literal 0) [.var i]) at hPremise
     obtain ⟨index, _, rfl⟩ := List.mem_map.mp hPremise
-    simp only [Bool.false_eq_true, if_false, Expr.node_eval, List.map_cons,
+    simp only [Bool.false_eq_true, ite_false, Expr.node_eval, List.map_cons,
       List.map_nil, Expr.eval, payload_eval, rank_node]
     have h := payload_bound shape values index
     omega

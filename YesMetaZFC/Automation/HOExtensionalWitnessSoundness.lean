@@ -61,10 +61,10 @@ theorem differenceValue_sort
   by_cases h :
       M.sortInterp (.arrow domain codomain) left ∧
         M.sortInterp (.arrow domain codomain) right ∧ left ≠ right
-  · simp only [dif_pos h]
+  · simp only [dite_eq_left h]
     exact (Classical.choose_spec (exists_distinguishing_argument contract domain codomain left right
         h.1 h.2.1 h.2.2)).1
-  · simp only [dif_neg h]
+  · simp only [dite_eq_right h]
     exact defaultValue_sort M domain
 theorem differenceValue_distinguishes
     {M : Structure σ} (contract : ExtensionalContract M) (domain codomain : SimpleType σ) (left right : M.Domain)
@@ -76,7 +76,7 @@ theorem differenceValue_distinguishes
       M.sortInterp (.arrow domain codomain) left ∧
         M.sortInterp (.arrow domain codomain) right ∧ left ≠ right :=
     ⟨hLeft, hRight, hNe⟩
-  simp only [dif_pos h]
+  simp only [dite_eq_left h]
   exact (Classical.choose_spec (exists_distinguishing_argument contract domain codomain left right
       h.1 h.2.1 h.2.2)).2
 end Choice
@@ -110,7 +110,7 @@ theorem witnessValue_sort
     M.sortInterp (σ.funcCodomain symbol) (witnessValue contract symbol arguments) := by
   unfold witnessValue
   by_cases hShape : WitnessShape symbol
-  · simp only [if_pos hShape]
+  · simp only [ite_eq_left hShape]
     cases arguments with
     | nil =>
         exact defaultValue_sort M (σ.funcCodomain symbol)
@@ -125,7 +125,7 @@ theorem witnessValue_sort
                   differenceValue_sort contract (inferredDomain symbol) (inferredCodomain symbol) left right
             | cons extra tail =>
                 exact defaultValue_sort M (σ.funcCodomain symbol)
-  · simp only [if_neg hShape]
+  · simp only [ite_eq_right hShape]
     exact defaultValue_sort M (σ.funcCodomain symbol)
 theorem witnessValue_distinguishes
     {M : Structure σ} (contract : ExtensionalContract M) (symbol : σ.FuncSymbol) (domain codomain : SimpleType σ) (left right : M.Domain) (hDomain :
@@ -170,14 +170,14 @@ noncomputable def Structure.overrideExtensionalWitnesses (M : Structure σ) (con
             witnessValue contract symbol arguments
           else
             M.funcInterp symbol arguments)
-      rw [if_pos hWitness]
+      rw [ite_eq_left hWitness]
       exact witnessValue_sort contract symbol arguments
     · change
         M.sortInterp (σ.funcCodomain symbol) (if σ.isFunctionExtensionalityWitness symbol = true then
             witnessValue contract symbol arguments
           else
             M.funcInterp symbol arguments)
-      rw [if_neg hWitness]
+      rw [ite_eq_right hWitness]
       exact M.funcSort symbol arguments hArguments
   relInterp := M.relInterp
   applyInterp := M.applyInterp
@@ -264,7 +264,7 @@ mutual
           | false => rfl
           | true => simp [hValue] at hFree
         simp only [Term.eval, Structure.overrideExtensionalWitnesses, hFalse,
-          Bool.false_eq_true, if_false]
+          Bool.false_eq_true, ite_false]
         congr 1
         exact Term.evalList_rebase_of_witnessFree contract env arguments hFree.2
     | .apply function argument, hFree => by

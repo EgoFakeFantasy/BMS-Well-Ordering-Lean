@@ -121,14 +121,14 @@ def formula {depth : Nat} : Project.Formula 1 depth → Tree
   unfold ProjectDecode.unarySchema
   rw [formula_roundtrip schema.body schema.freeClosed]
   change (if h : schema.body.FreeClosed then some ⟨schema.body, h⟩ else none) = some schema
-  rw [dif_pos schema.freeClosed]
+  rw [dite_eq_left schema.freeClosed]
 
 @[simp] theorem binary_roundtrip {count : Nat} (schema : Project.BinarySchema count) :
     ProjectDecode.binarySchema count (formula schema.body) = some schema := by
   unfold ProjectDecode.binarySchema
   rw [formula_roundtrip schema.body schema.freeClosed]
   change (if h : schema.body.FreeClosed then some ⟨schema.body, h⟩ else none) = some schema
-  rw [dif_pos schema.freeClosed]
+  rw [dite_eq_left schema.freeClosed]
 end ProjectEncode
 
 def zfc_base_axiom_encode : ZFCAxiomCertificate → Tree

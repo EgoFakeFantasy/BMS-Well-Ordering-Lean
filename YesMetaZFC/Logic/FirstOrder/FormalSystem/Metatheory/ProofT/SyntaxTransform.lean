@@ -30,8 +30,8 @@ termination_by table
     lookup (ProofCode.godel_pair_value 1 (ProofCode.godel_pair_value first rest) + 1) (index + 1) =
       lookup rest index := by
   rw [lookup.eq_def]
-  simp only [head, tail, payload, Nat.add_sub_cancel, ProofCode.godel_unpair_value_pair, if_true]
-  exact dif_pos (tail_lt_cons first rest)
+  simp only [head, tail, payload, Nat.add_sub_cancel, ProofCode.godel_unpair_value_pair, ite_true]
+  exact dite_eq_left (tail_lt_cons first rest)
 
 @[simp] theorem lookup_list (values : List Nat) (index : Nat) :
     lookup (listValue values) index = values[index]? := by
@@ -39,13 +39,13 @@ termination_by table
   | nil =>
     have hShape : listValue [] ≠ ProofCode.godel_pair_value 1
         (ProofCode.godel_pair_value (head (listValue [])) (tail (listValue []))) + 1 := by decide
-    rw [lookup.eq_def, if_neg hShape]
+    rw [lookup.eq_def, ite_eq_right hShape]
     simp
   | cons first rest ih =>
     have hShape : listValue (first :: rest) = ProofCode.godel_pair_value 1 (ProofCode.godel_pair_value (head (listValue (first :: rest))) (tail (listValue (first :: rest)))) + 1 := by
       simp only [head_cons, tail_cons]
       rfl
-    rw [lookup.eq_def, if_pos hShape]
+    rw [lookup.eq_def, ite_eq_left hShape]
     cases index with
     | zero => simp
     | succ index =>
@@ -53,7 +53,7 @@ termination_by table
       have hLt : tail (listValue (first :: rest)) < listValue (first :: rest) := by
         rw [tail_cons]
         exact tail_lt_cons first (listValue rest)
-      rw [dif_pos hLt, tail_cons, ih]
+      rw [dite_eq_left hLt, tail_cons, ih]
       rfl
 
 /-- 束缚变量转换；点代入的参数为替换项的数值码。 -/

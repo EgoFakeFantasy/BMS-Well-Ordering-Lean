@@ -294,7 +294,7 @@ theorem successorFamily_copyLabel_last {Label : Type u}
         ⟨expansionIndex + 1, by omega⟩ localColumn =
       original.label (state.upperColumn localColumn) := by
   simp only [successorFamily]
-  rw [dif_neg (by omega), dif_neg (by omega)]
+  rw [dite_eq_right (by omega), dite_eq_right (by omega)]
 
 /-- 后继标签族在 `G×G` 上严格递增。 -/
 theorem successorFamily_good_lt_good {Label : Type u}

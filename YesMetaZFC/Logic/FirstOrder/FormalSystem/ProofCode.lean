@@ -43,7 +43,7 @@ theorem godel_pair_value_lt_max_succ_square (left right : Nat) :
   by_cases hOrder : left < right
   · have hMax : max left right = right := by
       omega
-    simp only [godel_pair_value, hOrder, if_pos, hMax]
+    simp only [godel_pair_value, hOrder, ite_eq_left, hMax]
     simp [Nat.pow_succ, Nat.mul_add, Nat.add_mul]
     omega
   · have hReverse : right ≤ left := by
@@ -210,19 +210,19 @@ theorem godel_unpair_value_spec (code : Nat) :
       by_cases hOrder : left < right
       · by_cases hGap : left + 1 < right
         · simp only [godel_unpair_value, godel_unpair_next,
-            hPair, hOrder, hGap, if_pos]
-          simp only [godel_pair_value, hOrder, if_pos] at hCode
-          simp only [godel_pair_value, hGap, if_pos]
+            hPair, hOrder, hGap, ite_eq_left]
+          simp only [godel_pair_value, hOrder, ite_eq_left] at hCode
+          simp only [godel_pair_value, hGap, ite_eq_left]
           omega
         · have hAdjacent : left + 1 = right := by
             omega
           simp only [godel_unpair_value, godel_unpair_next,
-            hPair, hOrder, hGap, if_pos, if_false]
+            hPair, hOrder, hGap, ite_eq_left, ite_false]
           subst right
           simp only [godel_pair_value,
-            Nat.not_lt_zero, if_false]
+            Nat.not_lt_zero, ite_false]
           simp only [godel_pair_value,
-            hOrder, if_pos] at hCode
+            hOrder, ite_eq_left] at hCode
           simp [Nat.pow_succ, Nat.mul_add,
             Nat.add_mul] at hCode ⊢
           omega
@@ -232,21 +232,21 @@ theorem godel_unpair_value_spec (code : Nat) :
         · have hNextOrder : ¬left < right + 1 := by
             omega
           simp only [godel_unpair_value, godel_unpair_next,
-            hPair, hOrder, hGap, if_false, if_pos]
+            hPair, hOrder, hGap, ite_false, ite_eq_left]
           simp only [godel_pair_value,
-            hOrder, if_false] at hCode
+            hOrder, ite_false] at hCode
           simp only [godel_pair_value,
-            hNextOrder, if_false]
+            hNextOrder, ite_false]
           omega
         · have hEqual : right = left := by
             omega
           simp only [godel_unpair_value, godel_unpair_next,
-            hPair, hOrder, hGap, if_false]
+            hPair, hOrder, hGap, ite_false]
           subst right
           simp only [godel_pair_value,
-            hOrder, if_false] at hCode
+            hOrder, ite_false] at hCode
           simp only [godel_pair_value,
-            Nat.zero_lt_succ, if_pos]
+            Nat.zero_lt_succ, ite_eq_left]
           simp [Nat.pow_succ, Nat.mul_add,
             Nat.add_mul] at hCode ⊢
           omega
@@ -285,7 +285,7 @@ theorem right_le_godel_pair_value (left right : Nat) :
         _ ≤ right * right :=
           Nat.mul_le_mul_left right hRightPositive
         _ = right ^ 2 := by simp [Nat.pow_succ]
-    simp only [godel_pair_value, hOrder, if_pos]
+    simp only [godel_pair_value, hOrder, ite_eq_left]
     omega
   · simp [godel_pair_value, hOrder]
 /-- 规范反配对的左分量不超过原代码。 -/

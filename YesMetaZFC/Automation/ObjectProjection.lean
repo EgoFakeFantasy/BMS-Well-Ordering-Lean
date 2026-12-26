@@ -53,7 +53,7 @@ theorem descending : Descending rules rank := by
     | exact False.elim (List.not_mem_nil hPremise)
     | obtain rfl := List.mem_singleton.mp hPremise
   all_goals simp only [node, raw, Expr.node_eval, Expr.eval, List.map_cons, List.map_nil, rank,
-    tag_node, field_node, get_zero, get_succ, Nat.reduceEqDiff, if_false, if_true, Nat.add_zero]
+    tag_node, field_node, get_zero, get_succ, Nat.reduceEqDiff, ite_false, ite_true, Nat.add_zero]
   · have h := tail_lt (values 0) (values 1) (values 2)
     omega
   · have h := right_le_godel_pair_value (values 0) (values 1)

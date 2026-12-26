@@ -145,7 +145,7 @@ theorem priorFreshCheck_sound {σ : Signature.{u, v, w}}
   intro node hNode hBefore
   have hNodeCheck :=
     List.all_eq_true.mp hCheck node hNode
-  rw [if_pos hBefore] at hNodeCheck
+  rw [ite_eq_left hBefore] at hNodeCheck
   cases hConclusion : node.conclusion? dag.problem with
   | none =>
       simp [hConclusion] at hNodeCheck

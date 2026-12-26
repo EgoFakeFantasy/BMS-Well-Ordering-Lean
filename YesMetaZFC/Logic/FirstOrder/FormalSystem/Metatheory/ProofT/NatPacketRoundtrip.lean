@@ -21,7 +21,7 @@ theorem readBytes_pack (bytes : List Nat) (hBytes : ∀ b ∈ bytes, b < 256) (a
       have hdiv : (byte + 256 * packBytes tail) / 256 = packBytes tail := by omega
       have hmod : (byte + 256 * packBytes tail) % 256 = byte := by omega
       rw [readBytes.eq_def, he]
-      rw [dif_neg (by omega)]
+      rw [dite_eq_right (by omega)]
       rw [hdiv, hmod]
       rw [ih (fun b h => hBytes b (by simp [h]))]
       simp

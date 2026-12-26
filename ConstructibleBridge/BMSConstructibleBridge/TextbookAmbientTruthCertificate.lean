@@ -401,8 +401,8 @@ def TextbookAmbientCertificateCorrectAt_l
 theorem textbookAmbientCertificate_correctAt_l
     (top : Ordinal.{u}) (level : Nat) :
     TextbookAmbientCertificateCorrectAt_l top level := by
-  induction level using Nat.strong_induction_on with
-  | h level hLower =>
+  induction level using Nat.strongRecOn with
+  | ind level hLower =>
       have hPrevious : ∀ previous, previous < level →
           TextbookAmbientCertificateCorrectAt_l top previous :=
         fun previous hPrevious => hLower previous hPrevious

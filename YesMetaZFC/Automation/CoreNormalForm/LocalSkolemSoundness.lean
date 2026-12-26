@@ -830,14 +830,14 @@ noncomputable def chooseWitness {M : Model} (base : Env M) (universals : List Lo
       Classical.choose (M.sortNonempty sort)
 theorem chooseWitness_spec {M : Model} (base : Env M) (universals : List LocalSkolem.UniversalIntro) (sort : CoreSort) (body : Nnf) (arguments : List M.Carrier) (hExists : ∃ witness, HasWitness base universals sort body arguments witness) : HasWitness base universals sort body arguments (chooseWitness base universals sort body arguments) := by
   classical
-  rw [chooseWitness, dif_pos hExists]
+  rw [chooseWitness, dite_eq_left hExists]
   exact Classical.choose_spec hExists
 theorem chooseWitness_sort {M : Model} (base : Env M) (universals : List LocalSkolem.UniversalIntro) (sort : CoreSort) (body : Nnf) (arguments : List M.Carrier) : M.sortInterp sort (chooseWitness base universals sort body arguments) := by
   classical
   by_cases hExists :
       ∃ witness, HasWitness base universals sort body arguments witness
   · exact (chooseWitness_spec base universals sort body arguments hExists).1
-  · rw [chooseWitness, dif_neg hExists]
+  · rw [chooseWitness, dite_eq_right hExists]
     exact Classical.choose_spec (M.sortNonempty sort)
 theorem respectsFree_rebaseOverrideFunction {M : Model} {env : Env M} (hFree : Env.RespectsFree env) (symbol : FunctionSymbol) (interpretation : List M.Carrier → M.Carrier) : Env.RespectsFree (Env.rebaseOverrideFunction env symbol interpretation) := by
   intro sort id

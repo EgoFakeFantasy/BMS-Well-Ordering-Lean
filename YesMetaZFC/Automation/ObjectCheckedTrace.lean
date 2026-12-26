@@ -55,7 +55,7 @@ theorem check_eq_true_iff (localCheck : Nat → Bool) (rules : List Rule) (rank 
     have hRank : rank (premise.eval values) < rank root := by
       rw [hHead]
       exact descending rule hRule values (by rwa [← hHead]) hGuards premise hPremise
-    simp only [dif_pos hRank]
+    simp only [dite_eq_left hRank]
     exact hPremises premise hPremise
 
 def step (rules : List Rule) (localCondition : FormulaTemplate.Unary) : FormulaTemplate.Binary where

@@ -223,7 +223,7 @@ mutual
                 (Term.toIntrinsicList arguments) := by
           simpa [toCoreList_eq_map, Function.comp_def] using
             values_eval_of_correspondence default bound arguments
-        rw [if_pos]
+        rw [ite_eq_left]
         · have hFunction := congrArg
             (M.funcInterp (Term.intrinsicFunctionSymbol symbol arguments.length))
             hArguments

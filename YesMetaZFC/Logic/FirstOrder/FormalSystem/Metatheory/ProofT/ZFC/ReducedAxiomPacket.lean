@@ -29,7 +29,7 @@ theorem tree_roundtrip (certificate : Certificate) : decodeTree (encodeTree cert
       (zfc_base_axiom_roundtrip certificate)
     cases certificate <;>
       simpa only [encodeTree, zfc_base_axiom_encode, leaf, decodeTree, Option.map_some] using h
-  | inr index => simp only [encodeTree, leaf, decodeTree, dif_pos index.isLt]
+  | inr index => simp only [encodeTree, leaf, decodeTree, dite_eq_left index.isLt]
 
 theorem tree_canonical {input : Tree} {certificate : Certificate}
     (h : decodeTree input = some certificate) : encodeTree certificate = input := by

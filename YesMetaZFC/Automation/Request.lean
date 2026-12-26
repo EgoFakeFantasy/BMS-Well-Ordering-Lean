@@ -49,9 +49,7 @@ def withProveAutoResources (action : TacticM α) : TacticM α :=
   withTheReader Core.Context (fun context =>
       let recursionLimit := Nat.max 1_000_000 context.maxRecDepth
       let options := Lean.maxRecDepth.set context.options recursionLimit
-      { context with
-        options
-        maxRecDepth := recursionLimit })
+      { context.setOptions options with maxRecDepth := recursionLimit })
     action
 /-! ## 上下文相关性与 provider 扩展 -/
 /--

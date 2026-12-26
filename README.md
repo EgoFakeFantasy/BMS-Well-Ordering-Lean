@@ -123,8 +123,8 @@ StrictWellOrder GeneratedArray GeneratedStrictDescent
 
 | 工程 | Lean 版本 | 依赖 |
 | --- | --- | --- |
-| 仓库根目录 | 4.33.1 | Lean / Std |
-| `ConstructibleBridge/` | 4.33.0-rc1 | 根工程、锁定版本的 Mathlib 与 lean-constructible-universe |
+| 仓库根目录 | 4.37.1 | Lean / Std |
+| `ConstructibleBridge/` | 4.37.1 | 根工程、锁定版本的 Mathlib 与 lean-constructible-universe |
 
 在仓库根目录运行完整检查（需要 Bash 4 或以上）：
 
@@ -133,25 +133,32 @@ bash scripts/check-all.sh
 ```
 
 脚本串行检查根工程全部 Lean 源模块与扫描工具，再构建桥接工程并运行最终定理公理审计。
-也可以按顺序分别执行：
+完整脚本需要 Python 3，并分别用 `leanchecker` 重放三个库的全部模块，再用 Lean4Lean 核查所导出定理及传递依赖。
+`bash scripts/check-all.sh root` 和 `bash scripts/check-all.sh bridge` 可分阶段执行。
+锁定的 lean-constructible-universe 仍使用旧版 Mathlib 接口。完整脚本会先运行 `scripts/prepare-bridge.py`，核对上游提交和文件内容后，仅对桥接工程 `.lake/packages/` 里的副本做兼容调整。脚本可重复执行，遇到未知的本地改动会停止。
+
+若只需核对入口及终局公理，可以按顺序执行：
 
 ```bash
 lake build
+python3 scripts/prepare-bridge.py
 cd ConstructibleBridge
 lake build BMSConstructibleBridge
-lake env lean BMSConstructibleBridge/AxiomAudit.lean
-lake env lean BMSConstructibleBridge/SecondOrderHereditaryBMSAxiomAudit.lean
-lake env lean BMSConstructibleBridge/SecondOrderCoreAxiomAudit.lean
+lake env lean --trust=0 BMSConstructibleBridge/AxiomAudit.lean
+lake env lean --trust=0 BMSConstructibleBridge/SecondOrderHereditaryBMSAxiomAudit.lean
+lake env lean --trust=0 BMSConstructibleBridge/SecondOrderCoreAxiomAudit.lean
 ```
 
 仅在根目录运行 `lake build` 不等于验证了桥接层的最终定理。
-正常复核请保留已提交的依赖锁文件，不需要执行 `lake update`，也不要擅自统一两套工具链。
+正常复核请保留已提交的依赖锁文件，两处均使用 Lean 4.37.1，构建时无需执行 `lake update`。
 
 Windows 建议使用较短的检出路径，例如 `C:\src\bms`。
 在 16 GB 内存机器上，可先设置 `$env:LEAN_NUM_THREADS = "1"`。
 不要同时运行共享构建目录的两个构建进程。
 
 ## 证明可信性与 CI
+
+原有 163 份证明的 [LF 指纹基准](docs/legacy-resource-baseline.json) 保持不变。迁移中涉及的少量旧接口在 [逐行差异](docs/legacy-lean437.json) 中单列。可在仓库根目录执行 `pwsh -File scripts/check-legacy-resources.ps1`，核对这些文件的当前 SHA-256，再在内存中逆向还原各处改动并复核全部原始指纹。CI 也运行这项检查。
 
 BMS 证明源码不使用 `sorry` 或 `admit`。原 ZFC 两条最终定理及 Z₂ 最终
 `models_l`／`derives_m` 的公理依赖均为：

@@ -4,11 +4,11 @@ import YesMetaZFC.Logic.FirstOrder.FormalSystem.Metatheory.ProofT.NatPacketRound
 namespace YesMetaZFC.Logic.FirstOrder.FormalSystem.ProofT.NatPacket
 set_option autoImplicit false
 
-theorem varint_small (n : Nat) (h : n < 128) : varint n = [n] := by rw [varint, dif_pos h]
+theorem varint_small (n : Nat) (h : n < 128) : varint n = [n] := by rw [varint, dite_eq_left h]
 
 theorem varint_large (digit rest : Nat) (hDigit : digit < 128) (hRest : 0 < rest) :
     varint (digit + 128 * rest) = (digit + 128) :: varint rest := by
-  rw [varint, dif_neg (by omega)]
+  rw [varint, dite_eq_right (by omega)]
   have hDiv : (digit + 128 * rest) / 128 = rest := by omega
   have hMod : (digit + 128 * rest) % 128 = digit := by omega
   rw [hDiv, hMod]

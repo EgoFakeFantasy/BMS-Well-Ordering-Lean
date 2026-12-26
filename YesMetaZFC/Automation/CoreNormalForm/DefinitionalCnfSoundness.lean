@@ -989,7 +989,7 @@ theorem literal_satisfies_iff_override_at {M : Model} (modelBase env : Env M) (d
         exact evaluatedArguments_rebaseOverrideDefinitions
           modelBase definitions env definition
   simp only [DefinitionalCnf.Definition.literal, Literal.Satisfies, Atom.Satisfies]
-  simp only [if_true]
+  simp only [ite_true]
   rw [hArguments]
   simp only [Model.overrideDefinitions, hLookup]
   exact envForArgs_evaluatedArguments_body_iff
